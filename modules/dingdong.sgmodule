@@ -1,0 +1,23 @@
+#!name = Personal Ads · 叮咚买菜
+#!desc = 开屏、首页广告弹窗、会员推广；保留正常商品推荐和导航
+#!author = fmz200/奶思；Karal23 按需筛选整合
+#!category = Personal Ads
+#!homepage = https://github.com/Karal23/surge-personal
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted from fmz200/wool_scripts. See SOURCES.md and upstream.lock.json.
+
+[URL Rewrite]
+^https?:\/\/maicai\.api\.ddxq\.mobi\/advert\/ - reject
+^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/getHomeAdPop - reject
+^https?:\/\/gw\.api\.ddxq\.mobi\/vip-app-service\/vip\/my\/page\/advertising - reject
+
+[Body Rewrite]
+http-response ^https?:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/newDetails suspension fmz200
+
+[Map Local]
+^https?:\/\/maicai\.api\.ddxq\.mobi\/vip\/getVipAd data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https:\/\/maicai\.api\.ddxq\.mobi\/homeApi\/queryMyPagePopup data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/maicai\.api\.ddxq\.mobi\/cart\/vipGuide data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% maicai.api.ddxq.mobi, gw.api.ddxq.mobi

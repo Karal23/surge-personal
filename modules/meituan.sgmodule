@@ -1,0 +1,21 @@
+#!name = Personal Ads · 美团
+#!desc = 广告域名、开屏和推广素材；不精简导航栏
+#!author = fmz200/奶思；Karal23 按需筛选整合
+#!category = Personal Ads
+#!homepage = https://github.com/Karal23/surge-personal
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted from fmz200/wool_scripts. See SOURCES.md and upstream.lock.json.
+
+[Rule]
+DOMAIN-SUFFIX,ad.e.waimai.sankuai.com,REJECT
+DOMAIN-SUFFIX,mads.meituan.com,REJECT
+
+[Map Local]
+^https?:\/\/wmapi\.meituan\.com\/api\/v7\/(loadInfo|openscreen|startpicture)\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+^https?:\/\/(s3plus|flowplus)\.meituan\.net\/v\d\/\w+\/linglong\/\w+\.(gif|jpg|mp4) data-type=tiny-gif status-code=200
+^https?:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg data-type=tiny-gif status-code=200
+^https?:\/\/img\.meituan\.net\/goodsawardpic\/[a-f0-9]+\.png\.webp data-type=tiny-gif status-code=200
+^https?:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(brandcpt-vedio|waimai-alita)\/\w+\.zip$ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% wmapi.meituan.com, img.meituan.net, s3plus.meituan.net, flowplus.meituan.net

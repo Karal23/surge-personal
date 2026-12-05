@@ -1,0 +1,16 @@
+#!name = Personal Ads · 微信
+#!desc = 公众号文章广告、公众号商品推广；不含朋友圈、视频号及所有小程序
+#!author = fmz200/奶思；Karal23 按需筛选整合
+#!category = Personal Ads
+#!homepage = https://github.com/Karal23/surge-personal
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted from fmz200/wool_scripts. See SOURCES.md and upstream.lock.json.
+
+[Body Rewrite]
+http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement fmz200
+
+[Map Local]
+^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?action data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+[MITM]
+hostname = %APPEND% mp.weixin.qq.com

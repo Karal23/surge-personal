@@ -1,0 +1,19 @@
+#!name = Personal Ads · 京东
+#!desc = 广告域名、直播推广小窗；不含旧脚本和比价功能
+#!author = fmz200/奶思；Karal23 按需筛选整合
+#!category = Personal Ads
+#!homepage = https://github.com/Karal23/surge-personal
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted from fmz200/wool_scripts. See SOURCES.md and upstream.lock.json.
+
+[Rule]
+DOMAIN-SUFFIX,jzt.jd.com,REJECT
+DOMAIN-SUFFIX,img-x.jd.com,REJECT
+DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT
+DOMAIN-SUFFIX,ad.3.cn,REJECT
+
+[URL Rewrite]
+^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=getWidgetV1052 - reject
+
+[MITM]
+hostname = %APPEND% api.m.jd.com

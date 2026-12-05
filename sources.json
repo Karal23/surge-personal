@@ -1,0 +1,122 @@
+{
+  "repository": "Karal23/surge-personal",
+  "upstream": "fmz200/wool_scripts",
+  "branch": "main",
+  "max_source_age_days": 180,
+  "apps": [
+    {
+      "id": "taobao",
+      "name": "淘宝",
+      "coverage": "广告域名、广告接口；不含旧版开屏脚本",
+      "sources": ["Surge/module/split/partT/Taobao.sgmodule"],
+      "select": {
+        "Rule": ["adash|simba|apoll\\.m|unitacs|tunion"],
+        "Map Local": ["advertisementservice"]
+      },
+      "mitm": ["acs.m.taobao.com"]
+    },
+    {
+      "id": "meituan",
+      "name": "美团",
+      "coverage": "广告域名、开屏和推广素材；不精简导航栏",
+      "sources": ["Surge/module/split/partM/Meituan.sgmodule", "Surge/module/split/partM/Meituan-MeituanWaimai.sgmodule"],
+      "select": {
+        "Rule": ["(?:mads\\.meituan\\.com|ad\\.e\\.waimai\\.sankuai\\.com)"],
+        "Map Local": ["loadInfo|openscreen|linglong|bizad_brandCpt|goodsawardpic|brandcpt-vedio"]
+      },
+      "mitm": ["wmapi.meituan.com", "img.meituan.net", "s3plus.meituan.net", "flowplus.meituan.net"]
+    },
+    {
+      "id": "wechat",
+      "name": "微信",
+      "coverage": "公众号文章广告、公众号商品推广；不含朋友圈、视频号及所有小程序",
+      "sources": ["Surge/module/split/partW/WeChatOfficialAccount.sgmodule"],
+      "select": {
+        "Body Rewrite": ["getappmsgad"],
+        "Map Local": ["cps_product_info"]
+      },
+      "mitm": ["mp.weixin.qq.com"]
+    },
+    {
+      "id": "xiaohongshu",
+      "name": "小红书",
+      "coverage": "广告域名、惊喜弹窗和广告资源接口；不含信息流脚本、去水印和下载解锁",
+      "sources": ["Surge/module/split/partX/Xiaohongshu.sgmodule"],
+      "select": {
+        "Rule": ["^DOMAIN,ads-", "^DOMAIN,t-ads\\.", "^AND,\\(\\(PROTOCOL,QUIC\\)"],
+        "Map Local": ["surprisebox", "marketing", "ads"]
+      },
+      "mitm": ["edith.xiaohongshu.com", "www.xiaohongshu.com", "edith.rnote.com", "www.rnote.com"]
+    },
+    {
+      "id": "dingdong",
+      "name": "叮咚买菜",
+      "coverage": "开屏、首页广告弹窗、会员推广；保留正常商品推荐和导航",
+      "sources": ["Surge/module/split/partD/DingDongMaiCai.sgmodule"],
+      "select": {
+        "URL Rewrite": ["advert", "getHomeAdPop", "advertising"],
+        "Body Rewrite": ["suspension"],
+        "Map Local": ["getVipAd", "queryMyPagePopup", "vipGuide"]
+      },
+      "mitm": ["maicai.api.ddxq.mobi", "gw.api.ddxq.mobi"]
+    },
+    {
+      "id": "xianyu",
+      "name": "闲鱼",
+      "coverage": "开屏广告、我的页推广横幅；不含信息流脚本和正常推荐清理",
+      "sources": ["Surge/module/split/partX/XianYu.sgmodule"],
+      "select": {
+        "Rule": ["^AND,.*USER-AGENT"],
+        "Body Rewrite": ["bannerList"],
+        "Map Local": ["splash"]
+      },
+      "mitm": ["acs.m.goofish.com"]
+    },
+    {
+      "id": "jingdong",
+      "name": "京东",
+      "coverage": "广告域名、直播推广小窗；不含旧脚本和比价功能",
+      "sources": ["Surge/module/split/partJ/JD.com.sgmodule"],
+      "select": {
+        "Rule": ["(?:jzt\\.jd\\.com|img-x\\.jd\\.com|bdsp\\.x\\.jd\\.com|ad\\.3\\.cn)"],
+        "URL Rewrite": ["getWidgetV1052"]
+      },
+      "mitm": ["api.m.jd.com"]
+    },
+    {
+      "id": "telecom",
+      "name": "中国电信",
+      "coverage": "广告域名、营业厅欢迎页广告素材；不含天翼云盘和旧 IP 拦截",
+      "sources": ["Surge/module/split/partZ/ChinaTelecom.sgmodule"],
+      "select": {
+        "Rule": ["^DOMAIN,ad"],
+        "Map Local": ["go189"]
+      },
+      "mitm": ["zt-app.go189.cn"]
+    },
+    {
+      "id": "unicom",
+      "name": "中国联通",
+      "coverage": "开屏、首页广告及广告素材；保留账号列表和客户端配置接口",
+      "sources": ["Surge/module/split/partZ/ChinaUnicom.sgmodule"],
+      "select": {
+        "Rule": ["m1\\.ad\\.10010\\.com"],
+        "Map Local": ["get_client_adv", "uniAdmsInterface", "noticeMag"]
+      },
+      "replace": {"accountListData|": ""},
+      "mitm": ["m.client.10010.com", "m1.ad.10010.com"]
+    }
+  ],
+  "skipped": {
+    "bilibili": "使用手机已有独立模块，按要求跳过。",
+    "抖音": "候选模块仅有宽泛的老域名规则，未找到满足本次维护与适配要求的方案。",
+    "TikTok": "候选 TikTok.sgmodule 实际标注国内抖音，未作为国际版适配依据。",
+    "支付宝": "未找到满足本次要求的独立去广告方案；菜鸟小程序规则不能当成支付宝全 App 适配。",
+    "Swiftgram": "优先使用客户端消息过滤；未找到适用于 Telegram 消息协议的可靠 Surge 去广告模块。",
+    "X": "候选只有统计、嵌入内容等域名拦截，不能据此宣称能过滤 App 信息流广告。",
+    "红果短剧": "找到的近期专用仓库使用量很小，且规则会影响共用域名；本版暂不纳入。",
+    "宁波银行": "未找到符合本次要求的可靠去广告规则。",
+    "中国银行": "候选模块只有 MITM 主机名，没有实际拦截规则。",
+    "小黑盒": "未找到同时满足本次近期维护、来源与适配要求的独立上游。"
+  }
+}

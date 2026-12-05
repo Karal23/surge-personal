@@ -1,0 +1,88 @@
+{
+  "upstream": "fmz200/wool_scripts",
+  "commit": "f6f86ba16216a1c0b58511e4ac52929076ccb90a",
+  "commit_date": "2026-12-03T07:01:04Z",
+  "source_files": {
+    "Surge/module/split/partT/Taobao.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "71b11aea4b62ca54ae3fbf232d7292daaba6c4e1d8a9723ef50c747831516f0d"
+    },
+    "Surge/module/split/partM/Meituan.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "434ad615bb87ee022671da86575f6e83c71f0b0745f380537b5b1d634b28689d"
+    },
+    "Surge/module/split/partM/Meituan-MeituanWaimai.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "00d6b55d6406f2ba540baa70ddc6032a2319521b0b6f4d690b3464855ee8fc94"
+    },
+    "Surge/module/split/partW/WeChatOfficialAccount.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "86013f155fbee6ad3ad52ae057410c25ecc7a4eabccd55bed70ec986a5383183"
+    },
+    "Surge/module/split/partX/Xiaohongshu.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "9b088d5b625fa4ce909bdf25bb3d9672fc4ee3db69780eec36f5a17cace25675"
+    },
+    "Surge/module/split/partD/DingDongMaiCai.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "21f96fd26c09c9f08f0d4786f3b8bb21b26eba596735f2622c8e3534c1198ffc"
+    },
+    "Surge/module/split/partX/XianYu.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "f134a2191a60a4ce2aae528cd3d2d73c2d2bb23ee33e20e2ef7023f560c56891"
+    },
+    "Surge/module/split/partJ/JD.com.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "dd6a4157d2c9c85cc41e9c58ad9a8d533c026e1fbc4e21f9f16889a99f9e6bd8"
+    },
+    "Surge/module/split/partZ/ChinaTelecom.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "fc49e2fcf28c78b0aaeac135f5c678859c646a24ceb448375a3743e9a712366f"
+    },
+    "Surge/module/split/partZ/ChinaUnicom.sgmodule": {
+      "date": "2026-11-11",
+      "sha256": "7cefbb6532ce0bfd68ad92324d77ecf77706bfe2eac01321475ab112f4f8ac2d"
+    }
+  },
+  "included": {
+    "taobao": {
+      "Rule": 24,
+      "Map Local": 1
+    },
+    "meituan": {
+      "Rule": 2,
+      "Map Local": 5
+    },
+    "wechat": {
+      "Body Rewrite": 1,
+      "Map Local": 1
+    },
+    "xiaohongshu": {
+      "Rule": 5,
+      "Map Local": 3
+    },
+    "dingdong": {
+      "URL Rewrite": 3,
+      "Body Rewrite": 1,
+      "Map Local": 3
+    },
+    "xianyu": {
+      "Rule": 1,
+      "Body Rewrite": 2,
+      "Map Local": 1
+    },
+    "jingdong": {
+      "Rule": 4,
+      "URL Rewrite": 1
+    },
+    "telecom": {
+      "Rule": 4,
+      "Map Local": 1
+    },
+    "unicom": {
+      "Rule": 1,
+      "Map Local": 3
+    }
+  },
+  "validation": "Surge native profile parser; no app-level acceptance claim"
+}

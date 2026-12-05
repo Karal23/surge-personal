@@ -1,0 +1,19 @@
+#!name = Personal Ads · 中国电信
+#!desc = 广告域名、营业厅欢迎页广告素材；不含天翼云盘和旧 IP 拦截
+#!author = fmz200/奶思；Karal23 按需筛选整合
+#!category = Personal Ads
+#!homepage = https://github.com/Karal23/surge-personal
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted from fmz200/wool_scripts. See SOURCES.md and upstream.lock.json.
+
+[Rule]
+DOMAIN,ad.21cn.com,REJECT
+DOMAIN,ad.k.21cn.com,REJECT
+DOMAIN,admarket.21cn.com,REJECT
+DOMAIN,adshows.21cn.com,REJECT
+
+[Map Local]
+^https?:\/\/zt-app\.go189\.cn\/zt-app\/welcome\/.*?Animation data-type=tiny-gif status-code=200
+
+[MITM]
+hostname = %APPEND% zt-app.go189.cn

@@ -1,0 +1,44 @@
+name: Sync reviewed upstream rules
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - sources.json
+      - tools/**
+      - tests/**
+      - .github/workflows/sync.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check generator
+        run: |
+          python3 -m py_compile tools/sync.py
+          python3 -m unittest discover -s tests -v
+      - name: Fetch selected upstream files and validate with Surge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/sync.py
+      - name: Publish validated changes
+        run: |
+          git add Personal-Ads.sgmodule modules upstream.lock.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: sync validated upstream ad rules'
+            git push
+          fi

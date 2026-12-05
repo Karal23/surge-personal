@@ -1,0 +1,18 @@
+#!name = Personal Ads · 中国联通
+#!desc = 开屏、首页广告及广告素材；保留账号列表和客户端配置接口
+#!author = fmz200/奶思；Karal23 按需筛选整合
+#!category = Personal Ads
+#!homepage = https://github.com/Karal23/surge-personal
+# SPDX-License-Identifier: GPL-3.0-only
+# Adapted from fmz200/wool_scripts. See SOURCES.md and upstream.lock.json.
+
+[Rule]
+DOMAIN-SUFFIX,m1.ad.10010.com,REJECT
+
+[Map Local]
+^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(get_client_adv|get_startadv) data-type=tiny-gif status-code=200
+^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) data-type=tiny-gif status-code=200
+^https?:\/\/m1\.ad\.10010\.com\/noticeMag\/images\/imageUpload\/2\d{3} data-type=tiny-gif status-code=200
+
+[MITM]
+hostname = %APPEND% m.client.10010.com, m1.ad.10010.com
