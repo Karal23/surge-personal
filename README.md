@@ -2,6 +2,8 @@
 
 按 App 筛选的 Surge 去广告模块，来源为 [fmz200/wool_scripts](https://github.com/fmz200/wool_scripts)。仅收录本仓库明确列出的广告规则，不导入整个合集。
 
+仓库另提供独立的 [LinkScope 节点流量模块](#linkscope-节点流量)，按需安装。
+
 ## 安装
 
 在 Surge → 模块 → 从 URL 安装，粘贴：
@@ -67,6 +69,29 @@ python3 tools/sync.py --check
 ```
 
 `sources.json` 控制 App、允许的规则、MITM 域名和必要的精确修正；`upstream.lock.json` 记录上游提交、源文件摘要和生成条目数。校验服务仅收到由公开广告规则拼成的最小配置，没有节点、密码、CA、API 密钥或真实请求记录。
+
+## LinkScope 节点流量
+
+在 Surge → 模块 → 从 URL 安装：
+
+```text
+https://raw.githubusercontent.com/Karal23/surge-personal/main/LinkScope.sgmodule
+```
+
+在模块的 `endpoint` 参数中填写自己的 HTTPS 状态接口完整地址，格式为 `https://你的域名/api/v1/state?trend=all`，然后启用。参数保存在自己的 Surge 中，不提交仓库。无需管理员密码、探针密钥或登录 Cookie；本模块只支持现有的匿名只读状态接口。
+
+策略选择页会显示 LinkScope 中所有服务器节点的剩余额度，使用 GiB 单位。名字和余量直接取自 LinkScope，不在脚本中维护私人节点表，也不重新计算上行、下行或取大值计费。未校准、不限额、手动计量和探针离线分别标注。数值是 LinkScope 的统计结果，不等同于服务商账单。
+
+进入策略选择页时，距上次刷新满 5 分钟会更新，也可手动刷新。网络或接口异常时显示上次成功的结果及时间；不创建后台定时任务。手机仅缓存接口地址、展示文本和对应时间，不缓存完整拓扑、历史或请求日志。脚本只读取指定 HTTPS 接口，保持证书校验，不自动携带 Cookie、不跟随重定向，不输出响应原文或网络错误中的地址。请求使用明确的 `Surge-LinkScope/1.0` 标识。
+
+流量读取直接发生在手机和 LinkScope 之间，GitHub 只托管模块与脚本，不接收接口返回的节点或流量数据。流量刷新无需更新模块；脚本代码按 Surge 的远程脚本机制更新，模块定义变化时仍需在模块入口手动更新。此模块无需 MITM，不修改代理和分流。信息面板需 Surge 当前授权支持。
+
+本模块的检查使用虚构节点和 `example.invalid` 地址：
+
+```bash
+node --check scripts/linkscope-panel.js
+node --test tests/linkscope-panel.test.cjs
+```
 
 ## 来源与许可
 

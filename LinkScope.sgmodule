@@ -1,0 +1,12 @@
+#!name=LinkScope · 节点流量
+#!desc=在策略选择页显示 LinkScope 的节点剩余流量。
+#!author=Karal23
+#!arguments=endpoint
+#!arguments-desc=endpoint：LinkScope 的 HTTPS 只读状态接口完整地址，格式为 https://你的域名/api/v1/state?trend=all。仅填写匿名接口，不要填写密码或令牌。此参数保存在你的 Surge 中。
+# SPDX-License-Identifier: GPL-3.0-only
+
+[Panel]
+LinkScopeTraffic = title="LinkScope · 节点流量", content="请在模块参数中填写 LinkScope 状态接口", script-name=linkscope-traffic, update-interval=300
+
+[Script]
+linkscope-traffic = type=generic, engine=jsc, timeout=10, script-path=https://raw.githubusercontent.com/Karal23/surge-personal/main/scripts/linkscope-panel.js, argument="{{{endpoint}}}"
