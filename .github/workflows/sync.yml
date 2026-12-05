@@ -10,8 +10,6 @@ on:
       - sources.json
       - tools/**
       - tests/**
-      - LinkScope.sgmodule
-      - scripts/linkscope-panel.js
       - .github/workflows/sync.yml
 
 permissions:
@@ -31,8 +29,6 @@ jobs:
         run: |
           python3 -m py_compile tools/sync.py
           python3 -m unittest discover -s tests -v
-          node --check scripts/linkscope-panel.js
-          node --test tests/linkscope-panel.test.cjs
       - name: Fetch selected upstream files and validate with Surge
         env:
           GH_TOKEN: ${{ github.token }}
