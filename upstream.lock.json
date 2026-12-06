@@ -1,7 +1,7 @@
 {
   "upstream": "fmz200/wool_scripts",
-  "commit": "f6f86ba16216a1c0b58511e4ac52929076ccb90a",
-  "commit_date": "2026-12-03T07:01:04Z",
+  "commit": "c8aed7e67d9f9e9359b6fe9409b11d53392e07fc",
+  "commit_date": "2026-12-06T01:33:14Z",
   "source_files": {
     "Surge/module/split/partT/Taobao.sgmodule": {
       "date": "2026-11-11",
