@@ -1,47 +1,47 @@
 {
   "upstream": "fmz200/wool_scripts",
-  "commit": "334390b79f16ca8d11c0086128190acfdec4838c",
-  "commit_date": "2026-12-08T01:58:44Z",
+  "commit": "3e778e676b8850862f4dd6501f0931e2ab3dc5b5",
+  "commit_date": "2026-12-09T14:05:59Z",
   "source_files": {
     "Surge/module/split/partT/Taobao.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "71b11aea4b62ca54ae3fbf232d7292daaba6c4e1d8a9723ef50c747831516f0d"
+      "sha256": "092db9ef70197ec0e0ced014e3c640439ef140c067af62a87a5565250bebfe24"
     },
     "Surge/module/split/partM/Meituan.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "434ad615bb87ee022671da86575f6e83c71f0b0745f380537b5b1d634b28689d"
+      "sha256": "a0a16d29773f3207350ecf0e18b515bb6bbb0cbc6bda970a75ab05b55356c2b2"
     },
     "Surge/module/split/partM/Meituan-MeituanWaimai.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "00d6b55d6406f2ba540baa70ddc6032a2319521b0b6f4d690b3464855ee8fc94"
+      "sha256": "416daa5698256409ab7f2c8827ccef0b389fd985f5b414f3a0a4e920ff9e5a73"
     },
     "Surge/module/split/partW/WeChatOfficialAccount.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "86013f155fbee6ad3ad52ae057410c25ecc7a4eabccd55bed70ec986a5383183"
+      "sha256": "38a782dabfae43c8d7caf706743e3a7f8a58ebaff44582957eeb91bacbc0a785"
     },
     "Surge/module/split/partX/Xiaohongshu.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "9b088d5b625fa4ce909bdf25bb3d9672fc4ee3db69780eec36f5a17cace25675"
+      "sha256": "14ecdb242186f0195c72b27f815832e892f9038368bd2214eac10a1f64cedff5"
     },
     "Surge/module/split/partD/DingDongMaiCai.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "21f96fd26c09c9f08f0d4786f3b8bb21b26eba596735f2622c8e3534c1198ffc"
+      "sha256": "af9e4c2f71e6d1a49ffcce33f8745fa61a4f47d4dc8dcae643dd5f35bd2eef07"
     },
     "Surge/module/split/partX/XianYu.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "f134a2191a60a4ce2aae528cd3d2d73c2d2bb23ee33e20e2ef7023f560c56891"
+      "sha256": "80d7796e58e7f0fdb1a2cb3db81aaf56db4cae122120449e0eed64f9ecbccaed"
     },
     "Surge/module/split/partJ/JD.com.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "dd6a4157d2c9c85cc41e9c58ad9a8d533c026e1fbc4e21f9f16889a99f9e6bd8"
+      "sha256": "e5b46299921125cea2634da25d84bc2db4ec7c8a05e282812cabf202c7061898"
     },
     "Surge/module/split/partZ/ChinaTelecom.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "fc49e2fcf28c78b0aaeac135f5c678859c646a24ceb448375a3743e9a712366f"
+      "sha256": "31b80a50e80cdb3084fd12610aee485df315d66d17ef0d30cd54edd9d8319469"
     },
     "Surge/module/split/partZ/ChinaUnicom.sgmodule": {
       "date": "2026-11-11",
-      "sha256": "7cefbb6532ce0bfd68ad92324d77ecf77706bfe2eac01321475ab112f4f8ac2d"
+      "sha256": "a40c61139735f8e4ca0cbf6f173fac270b3b3c259733aedd6cc5aa08719f08ea"
     }
   },
   "included": {
